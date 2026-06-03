@@ -1,0 +1,295 @@
+student_id,course_id,section_id,student_name,student_email,student_password,course_title,teacher_id,teacher_name,teacher_email,teacher_password,section_name,required_attendance_percent
+1001,1,1,Student 1,student1@uni.edu,1234,Database Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 1,70
+1001,10,23,Student 1,student1@uni.edu,1234,Distributed Systems,5,Dr. Can Özkan,can@uni.edu,1234,Section 2,70
+1002,8,18,Student 2,student2@uni.edu,1234,Artificial Intelligence,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 1,70
+1002,6,16,Student 2,student2@uni.edu,1234,Algorithms,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 2,70
+1003,5,14,Student 3,student3@uni.edu,1234,Data Mining,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 3,70
+1003,4,10,Student 3,student3@uni.edu,1234,Machine Learning,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 2,70
+1004,8,18,Student 4,student4@uni.edu,1234,Artificial Intelligence,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 1,70
+1004,9,21,Student 4,student4@uni.edu,1234,Cyber Security,5,Dr. Can Özkan,can@uni.edu,1234,Section 1,70
+1004,4,10,Student 4,student4@uni.edu,1234,Machine Learning,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 2,70
+1004,2,3,Student 4,student4@uni.edu,1234,Operating Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 1,70
+1005,5,13,Student 5,student5@uni.edu,1234,Data Mining,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 2,70
+1005,3,8,Student 5,student5@uni.edu,1234,Computer Networks,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 3,70
+1005,4,9,Student 5,student5@uni.edu,1234,Machine Learning,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 1,70
+1006,1,2,Student 6,student6@uni.edu,1234,Database Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 2,70
+1006,4,11,Student 6,student6@uni.edu,1234,Machine Learning,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 3,70
+1006,10,22,Student 6,student6@uni.edu,1234,Distributed Systems,5,Dr. Can Özkan,can@uni.edu,1234,Section 1,70
+1007,3,8,Student 7,student7@uni.edu,1234,Computer Networks,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 3,70
+1007,7,17,Student 7,student7@uni.edu,1234,Software Engineering,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 1,70
+1007,6,16,Student 7,student7@uni.edu,1234,Algorithms,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 2,70
+1008,5,13,Student 8,student8@uni.edu,1234,Data Mining,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 2,70
+1008,8,19,Student 8,student8@uni.edu,1234,Artificial Intelligence,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 2,70
+1008,2,4,Student 8,student8@uni.edu,1234,Operating Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 2,70
+1008,4,10,Student 8,student8@uni.edu,1234,Machine Learning,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 2,70
+1009,2,4,Student 9,student9@uni.edu,1234,Operating Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 2,70
+1009,10,22,Student 9,student9@uni.edu,1234,Distributed Systems,5,Dr. Can Özkan,can@uni.edu,1234,Section 1,70
+1010,4,10,Student 10,student10@uni.edu,1234,Machine Learning,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 2,70
+1010,7,17,Student 10,student10@uni.edu,1234,Software Engineering,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 1,70
+1011,9,21,Student 11,student11@uni.edu,1234,Cyber Security,5,Dr. Can Özkan,can@uni.edu,1234,Section 1,70
+1011,1,2,Student 11,student11@uni.edu,1234,Database Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 2,70
+1011,2,4,Student 11,student11@uni.edu,1234,Operating Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 2,70
+1012,4,10,Student 12,student12@uni.edu,1234,Machine Learning,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 2,70
+1012,2,4,Student 12,student12@uni.edu,1234,Operating Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 2,70
+1013,4,9,Student 13,student13@uni.edu,1234,Machine Learning,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 1,70
+1013,3,8,Student 13,student13@uni.edu,1234,Computer Networks,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 3,70
+1013,6,15,Student 13,student13@uni.edu,1234,Algorithms,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 1,70
+1013,7,17,Student 13,student13@uni.edu,1234,Software Engineering,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 1,70
+1014,6,16,Student 14,student14@uni.edu,1234,Algorithms,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 2,70
+1014,4,11,Student 14,student14@uni.edu,1234,Machine Learning,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 3,70
+1014,7,17,Student 14,student14@uni.edu,1234,Software Engineering,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 1,70
+1014,1,1,Student 14,student14@uni.edu,1234,Database Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 1,70
+1015,7,17,Student 15,student15@uni.edu,1234,Software Engineering,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 1,70
+1015,1,2,Student 15,student15@uni.edu,1234,Database Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 2,70
+1015,4,10,Student 15,student15@uni.edu,1234,Machine Learning,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 2,70
+1015,8,19,Student 15,student15@uni.edu,1234,Artificial Intelligence,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 2,70
+1016,8,18,Student 16,student16@uni.edu,1234,Artificial Intelligence,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 1,70
+1016,5,12,Student 16,student16@uni.edu,1234,Data Mining,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 1,70
+1016,10,23,Student 16,student16@uni.edu,1234,Distributed Systems,5,Dr. Can Özkan,can@uni.edu,1234,Section 2,70
+1017,5,13,Student 17,student17@uni.edu,1234,Data Mining,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 2,70
+1017,9,21,Student 17,student17@uni.edu,1234,Cyber Security,5,Dr. Can Özkan,can@uni.edu,1234,Section 1,70
+1017,2,5,Student 17,student17@uni.edu,1234,Operating Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 3,70
+1018,4,11,Student 18,student18@uni.edu,1234,Machine Learning,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 3,70
+1018,7,17,Student 18,student18@uni.edu,1234,Software Engineering,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 1,70
+1018,5,12,Student 18,student18@uni.edu,1234,Data Mining,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 1,70
+1018,8,18,Student 18,student18@uni.edu,1234,Artificial Intelligence,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 1,70
+1019,4,9,Student 19,student19@uni.edu,1234,Machine Learning,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 1,70
+1019,3,7,Student 19,student19@uni.edu,1234,Computer Networks,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 2,70
+1019,7,17,Student 19,student19@uni.edu,1234,Software Engineering,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 1,70
+1020,10,23,Student 20,student20@uni.edu,1234,Distributed Systems,5,Dr. Can Özkan,can@uni.edu,1234,Section 2,70
+1020,8,19,Student 20,student20@uni.edu,1234,Artificial Intelligence,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 2,70
+1020,7,17,Student 20,student20@uni.edu,1234,Software Engineering,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 1,70
+1021,8,18,Student 21,student21@uni.edu,1234,Artificial Intelligence,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 1,70
+1021,1,2,Student 21,student21@uni.edu,1234,Database Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 2,70
+1021,4,11,Student 21,student21@uni.edu,1234,Machine Learning,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 3,70
+1022,2,5,Student 22,student22@uni.edu,1234,Operating Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 3,70
+1022,8,18,Student 22,student22@uni.edu,1234,Artificial Intelligence,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 1,70
+1022,1,2,Student 22,student22@uni.edu,1234,Database Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 2,70
+1023,6,15,Student 23,student23@uni.edu,1234,Algorithms,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 1,70
+1023,8,20,Student 23,student23@uni.edu,1234,Artificial Intelligence,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 3,70
+1023,4,11,Student 23,student23@uni.edu,1234,Machine Learning,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 3,70
+1023,7,17,Student 23,student23@uni.edu,1234,Software Engineering,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 1,70
+1024,3,8,Student 24,student24@uni.edu,1234,Computer Networks,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 3,70
+1024,7,17,Student 24,student24@uni.edu,1234,Software Engineering,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 1,70
+1025,1,2,Student 25,student25@uni.edu,1234,Database Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 2,70
+1025,5,14,Student 25,student25@uni.edu,1234,Data Mining,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 3,70
+1025,7,17,Student 25,student25@uni.edu,1234,Software Engineering,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 1,70
+1026,5,13,Student 26,student26@uni.edu,1234,Data Mining,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 2,70
+1026,6,15,Student 26,student26@uni.edu,1234,Algorithms,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 1,70
+1026,2,4,Student 26,student26@uni.edu,1234,Operating Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 2,70
+1027,6,16,Student 27,student27@uni.edu,1234,Algorithms,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 2,70
+1027,2,4,Student 27,student27@uni.edu,1234,Operating Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 2,70
+1028,2,4,Student 28,student28@uni.edu,1234,Operating Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 2,70
+1028,7,17,Student 28,student28@uni.edu,1234,Software Engineering,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 1,70
+1028,9,21,Student 28,student28@uni.edu,1234,Cyber Security,5,Dr. Can Özkan,can@uni.edu,1234,Section 1,70
+1028,4,9,Student 28,student28@uni.edu,1234,Machine Learning,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 1,70
+1029,1,2,Student 29,student29@uni.edu,1234,Database Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 2,70
+1029,10,22,Student 29,student29@uni.edu,1234,Distributed Systems,5,Dr. Can Özkan,can@uni.edu,1234,Section 1,70
+1029,7,17,Student 29,student29@uni.edu,1234,Software Engineering,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 1,70
+1029,4,9,Student 29,student29@uni.edu,1234,Machine Learning,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 1,70
+1030,8,20,Student 30,student30@uni.edu,1234,Artificial Intelligence,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 3,70
+1030,2,5,Student 30,student30@uni.edu,1234,Operating Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 3,70
+1031,2,4,Student 31,student31@uni.edu,1234,Operating Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 2,70
+1031,3,7,Student 31,student31@uni.edu,1234,Computer Networks,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 2,70
+1032,4,9,Student 32,student32@uni.edu,1234,Machine Learning,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 1,70
+1032,2,3,Student 32,student32@uni.edu,1234,Operating Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 1,70
+1032,10,23,Student 32,student32@uni.edu,1234,Distributed Systems,5,Dr. Can Özkan,can@uni.edu,1234,Section 2,70
+1032,8,19,Student 32,student32@uni.edu,1234,Artificial Intelligence,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 2,70
+1033,4,9,Student 33,student33@uni.edu,1234,Machine Learning,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 1,70
+1033,10,22,Student 33,student33@uni.edu,1234,Distributed Systems,5,Dr. Can Özkan,can@uni.edu,1234,Section 1,70
+1033,2,5,Student 33,student33@uni.edu,1234,Operating Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 3,70
+1034,4,11,Student 34,student34@uni.edu,1234,Machine Learning,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 3,70
+1034,10,22,Student 34,student34@uni.edu,1234,Distributed Systems,5,Dr. Can Özkan,can@uni.edu,1234,Section 1,70
+1034,6,16,Student 34,student34@uni.edu,1234,Algorithms,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 2,70
+1034,1,2,Student 34,student34@uni.edu,1234,Database Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 2,70
+1035,5,13,Student 35,student35@uni.edu,1234,Data Mining,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 2,70
+1035,2,3,Student 35,student35@uni.edu,1234,Operating Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 1,70
+1035,10,22,Student 35,student35@uni.edu,1234,Distributed Systems,5,Dr. Can Özkan,can@uni.edu,1234,Section 1,70
+1036,1,2,Student 36,student36@uni.edu,1234,Database Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 2,70
+1036,10,22,Student 36,student36@uni.edu,1234,Distributed Systems,5,Dr. Can Özkan,can@uni.edu,1234,Section 1,70
+1036,9,21,Student 36,student36@uni.edu,1234,Cyber Security,5,Dr. Can Özkan,can@uni.edu,1234,Section 1,70
+1036,4,9,Student 36,student36@uni.edu,1234,Machine Learning,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 1,70
+1037,2,4,Student 37,student37@uni.edu,1234,Operating Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 2,70
+1037,10,22,Student 37,student37@uni.edu,1234,Distributed Systems,5,Dr. Can Özkan,can@uni.edu,1234,Section 1,70
+1037,6,16,Student 37,student37@uni.edu,1234,Algorithms,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 2,70
+1037,3,8,Student 37,student37@uni.edu,1234,Computer Networks,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 3,70
+1038,9,21,Student 38,student38@uni.edu,1234,Cyber Security,5,Dr. Can Özkan,can@uni.edu,1234,Section 1,70
+1038,2,3,Student 38,student38@uni.edu,1234,Operating Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 1,70
+1038,6,15,Student 38,student38@uni.edu,1234,Algorithms,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 1,70
+1039,4,10,Student 39,student39@uni.edu,1234,Machine Learning,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 2,70
+1039,5,12,Student 39,student39@uni.edu,1234,Data Mining,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 1,70
+1039,8,18,Student 39,student39@uni.edu,1234,Artificial Intelligence,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 1,70
+1040,5,12,Student 40,student40@uni.edu,1234,Data Mining,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 1,70
+1040,9,21,Student 40,student40@uni.edu,1234,Cyber Security,5,Dr. Can Özkan,can@uni.edu,1234,Section 1,70
+1040,7,17,Student 40,student40@uni.edu,1234,Software Engineering,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 1,70
+1041,4,10,Student 41,student41@uni.edu,1234,Machine Learning,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 2,70
+1041,3,7,Student 41,student41@uni.edu,1234,Computer Networks,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 2,70
+1041,9,21,Student 41,student41@uni.edu,1234,Cyber Security,5,Dr. Can Özkan,can@uni.edu,1234,Section 1,70
+1041,1,2,Student 41,student41@uni.edu,1234,Database Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 2,70
+1042,9,21,Student 42,student42@uni.edu,1234,Cyber Security,5,Dr. Can Özkan,can@uni.edu,1234,Section 1,70
+1042,6,15,Student 42,student42@uni.edu,1234,Algorithms,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 1,70
+1042,1,2,Student 42,student42@uni.edu,1234,Database Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 2,70
+1043,9,21,Student 43,student43@uni.edu,1234,Cyber Security,5,Dr. Can Özkan,can@uni.edu,1234,Section 1,70
+1043,10,23,Student 43,student43@uni.edu,1234,Distributed Systems,5,Dr. Can Özkan,can@uni.edu,1234,Section 2,70
+1043,8,18,Student 43,student43@uni.edu,1234,Artificial Intelligence,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 1,70
+1043,6,15,Student 43,student43@uni.edu,1234,Algorithms,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 1,70
+1044,5,14,Student 44,student44@uni.edu,1234,Data Mining,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 3,70
+1044,8,18,Student 44,student44@uni.edu,1234,Artificial Intelligence,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 1,70
+1045,4,9,Student 45,student45@uni.edu,1234,Machine Learning,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 1,70
+1045,1,1,Student 45,student45@uni.edu,1234,Database Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 1,70
+1045,6,16,Student 45,student45@uni.edu,1234,Algorithms,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 2,70
+1046,6,16,Student 46,student46@uni.edu,1234,Algorithms,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 2,70
+1046,5,14,Student 46,student46@uni.edu,1234,Data Mining,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 3,70
+1046,8,18,Student 46,student46@uni.edu,1234,Artificial Intelligence,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 1,70
+1047,4,11,Student 47,student47@uni.edu,1234,Machine Learning,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 3,70
+1047,3,8,Student 47,student47@uni.edu,1234,Computer Networks,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 3,70
+1047,5,14,Student 47,student47@uni.edu,1234,Data Mining,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 3,70
+1048,6,16,Student 48,student48@uni.edu,1234,Algorithms,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 2,70
+1048,4,9,Student 48,student48@uni.edu,1234,Machine Learning,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 1,70
+1049,7,17,Student 49,student49@uni.edu,1234,Software Engineering,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 1,70
+1049,1,2,Student 49,student49@uni.edu,1234,Database Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 2,70
+1050,9,21,Student 50,student50@uni.edu,1234,Cyber Security,5,Dr. Can Özkan,can@uni.edu,1234,Section 1,70
+1050,4,9,Student 50,student50@uni.edu,1234,Machine Learning,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 1,70
+1051,6,16,Student 51,student51@uni.edu,1234,Algorithms,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 2,70
+1051,3,8,Student 51,student51@uni.edu,1234,Computer Networks,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 3,70
+1051,4,11,Student 51,student51@uni.edu,1234,Machine Learning,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 3,70
+1051,2,3,Student 51,student51@uni.edu,1234,Operating Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 1,70
+1052,2,3,Student 52,student52@uni.edu,1234,Operating Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 1,70
+1052,8,19,Student 52,student52@uni.edu,1234,Artificial Intelligence,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 2,70
+1052,3,6,Student 52,student52@uni.edu,1234,Computer Networks,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 1,70
+1052,9,21,Student 52,student52@uni.edu,1234,Cyber Security,5,Dr. Can Özkan,can@uni.edu,1234,Section 1,70
+1053,4,9,Student 53,student53@uni.edu,1234,Machine Learning,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 1,70
+1053,5,14,Student 53,student53@uni.edu,1234,Data Mining,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 3,70
+1053,10,22,Student 53,student53@uni.edu,1234,Distributed Systems,5,Dr. Can Özkan,can@uni.edu,1234,Section 1,70
+1053,8,18,Student 53,student53@uni.edu,1234,Artificial Intelligence,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 1,70
+1054,5,13,Student 54,student54@uni.edu,1234,Data Mining,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 2,70
+1054,4,10,Student 54,student54@uni.edu,1234,Machine Learning,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 2,70
+1054,1,1,Student 54,student54@uni.edu,1234,Database Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 1,70
+1054,3,7,Student 54,student54@uni.edu,1234,Computer Networks,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 2,70
+1055,1,1,Student 55,student55@uni.edu,1234,Database Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 1,70
+1055,9,21,Student 55,student55@uni.edu,1234,Cyber Security,5,Dr. Can Özkan,can@uni.edu,1234,Section 1,70
+1055,7,17,Student 55,student55@uni.edu,1234,Software Engineering,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 1,70
+1056,4,11,Student 56,student56@uni.edu,1234,Machine Learning,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 3,70
+1056,2,3,Student 56,student56@uni.edu,1234,Operating Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 1,70
+1057,6,16,Student 57,student57@uni.edu,1234,Algorithms,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 2,70
+1057,9,21,Student 57,student57@uni.edu,1234,Cyber Security,5,Dr. Can Özkan,can@uni.edu,1234,Section 1,70
+1058,7,17,Student 58,student58@uni.edu,1234,Software Engineering,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 1,70
+1058,3,7,Student 58,student58@uni.edu,1234,Computer Networks,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 2,70
+1058,10,23,Student 58,student58@uni.edu,1234,Distributed Systems,5,Dr. Can Özkan,can@uni.edu,1234,Section 2,70
+1058,5,14,Student 58,student58@uni.edu,1234,Data Mining,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 3,70
+1059,1,1,Student 59,student59@uni.edu,1234,Database Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 1,70
+1059,7,17,Student 59,student59@uni.edu,1234,Software Engineering,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 1,70
+1060,6,15,Student 60,student60@uni.edu,1234,Algorithms,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 1,70
+1060,2,3,Student 60,student60@uni.edu,1234,Operating Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 1,70
+1060,3,6,Student 60,student60@uni.edu,1234,Computer Networks,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 1,70
+1060,1,1,Student 60,student60@uni.edu,1234,Database Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 1,70
+1061,5,12,Student 61,student61@uni.edu,1234,Data Mining,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 1,70
+1061,3,8,Student 61,student61@uni.edu,1234,Computer Networks,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 3,70
+1061,2,3,Student 61,student61@uni.edu,1234,Operating Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 1,70
+1062,8,20,Student 62,student62@uni.edu,1234,Artificial Intelligence,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 3,70
+1062,1,1,Student 62,student62@uni.edu,1234,Database Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 1,70
+1063,8,18,Student 63,student63@uni.edu,1234,Artificial Intelligence,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 1,70
+1063,7,17,Student 63,student63@uni.edu,1234,Software Engineering,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 1,70
+1064,10,22,Student 64,student64@uni.edu,1234,Distributed Systems,5,Dr. Can Özkan,can@uni.edu,1234,Section 1,70
+1064,1,2,Student 64,student64@uni.edu,1234,Database Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 2,70
+1065,2,3,Student 65,student65@uni.edu,1234,Operating Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 1,70
+1065,8,18,Student 65,student65@uni.edu,1234,Artificial Intelligence,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 1,70
+1066,2,5,Student 66,student66@uni.edu,1234,Operating Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 3,70
+1066,9,21,Student 66,student66@uni.edu,1234,Cyber Security,5,Dr. Can Özkan,can@uni.edu,1234,Section 1,70
+1066,4,10,Student 66,student66@uni.edu,1234,Machine Learning,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 2,70
+1067,9,21,Student 67,student67@uni.edu,1234,Cyber Security,5,Dr. Can Özkan,can@uni.edu,1234,Section 1,70
+1067,5,13,Student 67,student67@uni.edu,1234,Data Mining,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 2,70
+1068,9,21,Student 68,student68@uni.edu,1234,Cyber Security,5,Dr. Can Özkan,can@uni.edu,1234,Section 1,70
+1068,10,22,Student 68,student68@uni.edu,1234,Distributed Systems,5,Dr. Can Özkan,can@uni.edu,1234,Section 1,70
+1069,6,15,Student 69,student69@uni.edu,1234,Algorithms,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 1,70
+1069,8,19,Student 69,student69@uni.edu,1234,Artificial Intelligence,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 2,70
+1069,9,21,Student 69,student69@uni.edu,1234,Cyber Security,5,Dr. Can Özkan,can@uni.edu,1234,Section 1,70
+1070,4,10,Student 70,student70@uni.edu,1234,Machine Learning,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 2,70
+1070,7,17,Student 70,student70@uni.edu,1234,Software Engineering,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 1,70
+1070,2,3,Student 70,student70@uni.edu,1234,Operating Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 1,70
+1070,8,18,Student 70,student70@uni.edu,1234,Artificial Intelligence,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 1,70
+1071,4,9,Student 71,student71@uni.edu,1234,Machine Learning,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 1,70
+1071,2,3,Student 71,student71@uni.edu,1234,Operating Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 1,70
+1072,7,17,Student 72,student72@uni.edu,1234,Software Engineering,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 1,70
+1072,4,10,Student 72,student72@uni.edu,1234,Machine Learning,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 2,70
+1073,5,12,Student 73,student73@uni.edu,1234,Data Mining,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 1,70
+1073,9,21,Student 73,student73@uni.edu,1234,Cyber Security,5,Dr. Can Özkan,can@uni.edu,1234,Section 1,70
+1074,1,1,Student 74,student74@uni.edu,1234,Database Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 1,70
+1074,7,17,Student 74,student74@uni.edu,1234,Software Engineering,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 1,70
+1075,3,8,Student 75,student75@uni.edu,1234,Computer Networks,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 3,70
+1075,6,16,Student 75,student75@uni.edu,1234,Algorithms,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 2,70
+1075,2,3,Student 75,student75@uni.edu,1234,Operating Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 1,70
+1075,9,21,Student 75,student75@uni.edu,1234,Cyber Security,5,Dr. Can Özkan,can@uni.edu,1234,Section 1,70
+1076,7,17,Student 76,student76@uni.edu,1234,Software Engineering,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 1,70
+1076,8,20,Student 76,student76@uni.edu,1234,Artificial Intelligence,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 3,70
+1076,6,15,Student 76,student76@uni.edu,1234,Algorithms,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 1,70
+1076,2,5,Student 76,student76@uni.edu,1234,Operating Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 3,70
+1077,10,22,Student 77,student77@uni.edu,1234,Distributed Systems,5,Dr. Can Özkan,can@uni.edu,1234,Section 1,70
+1077,1,2,Student 77,student77@uni.edu,1234,Database Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 2,70
+1077,7,17,Student 77,student77@uni.edu,1234,Software Engineering,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 1,70
+1077,3,8,Student 77,student77@uni.edu,1234,Computer Networks,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 3,70
+1078,7,17,Student 78,student78@uni.edu,1234,Software Engineering,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 1,70
+1078,6,16,Student 78,student78@uni.edu,1234,Algorithms,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 2,70
+1078,4,10,Student 78,student78@uni.edu,1234,Machine Learning,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 2,70
+1079,1,1,Student 79,student79@uni.edu,1234,Database Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 1,70
+1079,2,3,Student 79,student79@uni.edu,1234,Operating Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 1,70
+1080,7,17,Student 80,student80@uni.edu,1234,Software Engineering,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 1,70
+1080,1,1,Student 80,student80@uni.edu,1234,Database Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 1,70
+1081,6,16,Student 81,student81@uni.edu,1234,Algorithms,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 2,70
+1081,1,2,Student 81,student81@uni.edu,1234,Database Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 2,70
+1082,9,21,Student 82,student82@uni.edu,1234,Cyber Security,5,Dr. Can Özkan,can@uni.edu,1234,Section 1,70
+1082,7,17,Student 82,student82@uni.edu,1234,Software Engineering,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 1,70
+1082,10,23,Student 82,student82@uni.edu,1234,Distributed Systems,5,Dr. Can Özkan,can@uni.edu,1234,Section 2,70
+1083,2,4,Student 83,student83@uni.edu,1234,Operating Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 2,70
+1083,4,10,Student 83,student83@uni.edu,1234,Machine Learning,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 2,70
+1083,9,21,Student 83,student83@uni.edu,1234,Cyber Security,5,Dr. Can Özkan,can@uni.edu,1234,Section 1,70
+1084,10,22,Student 84,student84@uni.edu,1234,Distributed Systems,5,Dr. Can Özkan,can@uni.edu,1234,Section 1,70
+1084,7,17,Student 84,student84@uni.edu,1234,Software Engineering,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 1,70
+1084,2,3,Student 84,student84@uni.edu,1234,Operating Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 1,70
+1085,3,8,Student 85,student85@uni.edu,1234,Computer Networks,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 3,70
+1085,8,18,Student 85,student85@uni.edu,1234,Artificial Intelligence,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 1,70
+1085,2,3,Student 85,student85@uni.edu,1234,Operating Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 1,70
+1086,10,23,Student 86,student86@uni.edu,1234,Distributed Systems,5,Dr. Can Özkan,can@uni.edu,1234,Section 2,70
+1086,6,16,Student 86,student86@uni.edu,1234,Algorithms,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 2,70
+1086,3,6,Student 86,student86@uni.edu,1234,Computer Networks,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 1,70
+1086,2,3,Student 86,student86@uni.edu,1234,Operating Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 1,70
+1087,4,9,Student 87,student87@uni.edu,1234,Machine Learning,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 1,70
+1087,9,21,Student 87,student87@uni.edu,1234,Cyber Security,5,Dr. Can Özkan,can@uni.edu,1234,Section 1,70
+1087,6,16,Student 87,student87@uni.edu,1234,Algorithms,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 2,70
+1087,10,22,Student 87,student87@uni.edu,1234,Distributed Systems,5,Dr. Can Özkan,can@uni.edu,1234,Section 1,70
+1088,2,5,Student 88,student88@uni.edu,1234,Operating Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 3,70
+1088,3,7,Student 88,student88@uni.edu,1234,Computer Networks,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 2,70
+1089,1,1,Student 89,student89@uni.edu,1234,Database Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 1,70
+1089,6,16,Student 89,student89@uni.edu,1234,Algorithms,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 2,70
+1089,5,13,Student 89,student89@uni.edu,1234,Data Mining,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 2,70
+1090,7,17,Student 90,student90@uni.edu,1234,Software Engineering,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 1,70
+1090,6,15,Student 90,student90@uni.edu,1234,Algorithms,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 1,70
+1091,5,14,Student 91,student91@uni.edu,1234,Data Mining,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 3,70
+1091,6,16,Student 91,student91@uni.edu,1234,Algorithms,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 2,70
+1091,8,18,Student 91,student91@uni.edu,1234,Artificial Intelligence,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 1,70
+1091,10,22,Student 91,student91@uni.edu,1234,Distributed Systems,5,Dr. Can Özkan,can@uni.edu,1234,Section 1,70
+1092,10,23,Student 92,student92@uni.edu,1234,Distributed Systems,5,Dr. Can Özkan,can@uni.edu,1234,Section 2,70
+1092,1,1,Student 92,student92@uni.edu,1234,Database Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 1,70
+1093,7,17,Student 93,student93@uni.edu,1234,Software Engineering,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 1,70
+1093,9,21,Student 93,student93@uni.edu,1234,Cyber Security,5,Dr. Can Özkan,can@uni.edu,1234,Section 1,70
+1094,6,15,Student 94,student94@uni.edu,1234,Algorithms,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 1,70
+1094,10,22,Student 94,student94@uni.edu,1234,Distributed Systems,5,Dr. Can Özkan,can@uni.edu,1234,Section 1,70
+1094,5,14,Student 94,student94@uni.edu,1234,Data Mining,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 3,70
+1095,3,8,Student 95,student95@uni.edu,1234,Computer Networks,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 3,70
+1095,4,9,Student 95,student95@uni.edu,1234,Machine Learning,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 1,70
+1095,8,18,Student 95,student95@uni.edu,1234,Artificial Intelligence,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 1,70
+1095,10,22,Student 95,student95@uni.edu,1234,Distributed Systems,5,Dr. Can Özkan,can@uni.edu,1234,Section 1,70
+1096,3,8,Student 96,student96@uni.edu,1234,Computer Networks,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 3,70
+1096,8,19,Student 96,student96@uni.edu,1234,Artificial Intelligence,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 2,70
+1097,4,9,Student 97,student97@uni.edu,1234,Machine Learning,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 1,70
+1097,8,20,Student 97,student97@uni.edu,1234,Artificial Intelligence,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 3,70
+1097,5,14,Student 97,student97@uni.edu,1234,Data Mining,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 3,70
+1097,2,3,Student 97,student97@uni.edu,1234,Operating Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 1,70
+1098,5,12,Student 98,student98@uni.edu,1234,Data Mining,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 1,70
+1098,9,21,Student 98,student98@uni.edu,1234,Cyber Security,5,Dr. Can Özkan,can@uni.edu,1234,Section 1,70
+1098,7,17,Student 98,student98@uni.edu,1234,Software Engineering,4,Dr. Elif Arslan,elif@uni.edu,1234,Section 1,70
+1098,2,4,Student 98,student98@uni.edu,1234,Operating Systems,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,1234,Section 2,70
+1099,9,21,Student 99,student99@uni.edu,1234,Cyber Security,5,Dr. Can Özkan,can@uni.edu,1234,Section 1,70
+1099,6,15,Student 99,student99@uni.edu,1234,Algorithms,3,Dr. Mehmet Kaya,mehmet@uni.edu,1234,Section 1,70
+1100,10,23,Student 100,student100@uni.edu,1234,Distributed Systems,5,Dr. Can Özkan,can@uni.edu,1234,Section 2,70
+1100,4,10,Student 100,student100@uni.edu,1234,Machine Learning,2,Dr. Ayşe Demir,ayse@uni.edu,1234,Section 2,70

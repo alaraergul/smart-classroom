@@ -1,0 +1,11 @@
+rule_id,teacher_id,teacher_name,teacher_email,term_name,term_start_date,term_end_date,day_of_week,start_time,end_time,slot_duration_minutes,location,meeting_type,approval_required,is_active
+1,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,Spring 2026,2026-01-20,2026-06-12,Monday,10:00,12:00,10,B-201,offline,True,True
+2,1,Dr. Ahmet Yılmaz,ahmet@uni.edu,Spring 2026,2026-01-20,2026-06-12,Thursday,14:00,16:00,10,B-201,offline,True,True
+3,2,Dr. Ayşe Demir,ayse@uni.edu,Spring 2026,2026-01-20,2026-06-12,Tuesday,09:00,11:00,10,A-305,offline,True,True
+4,2,Dr. Ayşe Demir,ayse@uni.edu,Spring 2026,2026-01-20,2026-06-12,Friday,13:00,15:00,10,A-305,offline,True,True
+5,3,Dr. Mehmet Kaya,mehmet@uni.edu,Spring 2026,2026-01-20,2026-06-12,Monday,13:00,15:00,10,Zoom,online,True,True
+6,3,Dr. Mehmet Kaya,mehmet@uni.edu,Spring 2026,2026-01-20,2026-06-12,Wednesday,10:00,12:00,10,C-114,offline,True,True
+7,4,Dr. Elif Arslan,elif@uni.edu,Spring 2026,2026-01-20,2026-06-12,Tuesday,14:00,16:00,10,Zoom,online,True,True
+8,4,Dr. Elif Arslan,elif@uni.edu,Spring 2026,2026-01-20,2026-06-12,Thursday,09:00,11:00,10,D-210,offline,True,True
+9,5,Dr. Can Özkan,can@uni.edu,Spring 2026,2026-01-20,2026-06-12,Wednesday,13:00,15:00,10,E-108,offline,True,True
+10,5,Dr. Can Özkan,can@uni.edu,Spring 2026,2026-01-20,2026-06-12,Friday,10:00,12:00,10,Zoom,online,True,True
