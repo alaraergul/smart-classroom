@@ -102,55 +102,55 @@ function CoursePage() {
   const [manualAttendanceLoading, setManualAttendanceLoading] = useState("");
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
-  
+
   async function loadStudentProfile(studentId) {
-  setError("");
-  setMessage("");
-  setStudentProfileLoading(true);
+    setError("");
+    setMessage("");
+    setStudentProfileLoading(true);
 
-  try {
-    const response = await api.get(
-      `/teacher/course/${courseId}/students/${studentId}/profile`
-    );
+    try {
+      const response = await api.get(
+        `/teacher/course/${courseId}/students/${studentId}/profile`
+      );
 
-    setSelectedStudentProfile(response.data);
-  } catch (err) {
-    setError("Student profile could not be loaded.");
-  } finally {
-    setStudentProfileLoading(false);
+      setSelectedStudentProfile(response.data);
+    } catch (err) {
+      setError("Student profile could not be loaded.");
+    } finally {
+      setStudentProfileLoading(false);
+    }
   }
-} 
-  
+
   async function updateStudentAttendance(sessionId, studentId, currentStatus) {
-  setError("");
-  setMessage("");
+    setError("");
+    setMessage("");
 
-  const nextStatus = currentStatus === "present" ? "absent" : "present";
-  const loadingKey = `${sessionId}-${studentId}`;
+    const nextStatus = currentStatus === "present" ? "absent" : "present";
+    const loadingKey = `${sessionId}-${studentId}`;
 
-  setManualAttendanceLoading(loadingKey);
+    setManualAttendanceLoading(loadingKey);
 
-  try {
-    await api.post("/teacher/attendance/manual-update", {
-      session_id: sessionId,
-      student_id: studentId,
-      status: nextStatus,
-    });
+    try {
+      await api.post("/teacher/attendance/manual-update", {
+        session_id: sessionId,
+        student_id: studentId,
+        status: nextStatus,
+      });
 
-    setMessage(
-      nextStatus === "present"
-        ? "Attendance marked as present."
-        : "Attendance marked as absent."
-    );
+      setMessage(
+        nextStatus === "present"
+          ? "Attendance marked as present."
+          : "Attendance marked as absent."
+      );
 
-    await loadStudentProfile(studentId);
-    await loadCourseData();
-  } catch (err) {
-    setError("Attendance could not be updated.");
-  } finally {
-    setManualAttendanceLoading("");
+      await loadStudentProfile(studentId);
+      await loadCourseData();
+    } catch (err) {
+      setError("Attendance could not be updated.");
+    } finally {
+      setManualAttendanceLoading("");
+    }
   }
-}
 
   async function loadCourseData() {
     setError("");
@@ -672,12 +672,10 @@ function CoursePage() {
     }
 
     try {
-      // First force the browser to ask camera permission
       const permissionStream = await navigator.mediaDevices.getUserMedia({
         video: true,
       });
 
-      // Stop this temporary stream immediately
       permissionStream.getTracks().forEach((track) => track.stop());
     } catch (permissionError) {
       console.log("Camera permission error:", permissionError);
@@ -1594,288 +1592,287 @@ function CoursePage() {
                   </thead>
 
                   <tbody>
-  {filteredAndSortedStudents.map((student) => (
-    <tr
-      key={student.id}
-      className={role === "teacher" ? "clickable-student-row" : ""}
-      onClick={() => {
-        if (role === "teacher") {
-          loadStudentProfile(student.id);
-        }
-      }}
-    >
-      <td>
-        <strong>{student.full_name}</strong>
-      </td>
-      <td>{student.email}</td>
-      <td>{student.section_name || "-"}</td>
+                    {filteredAndSortedStudents.map((student) => (
+                      <tr
+                        key={student.id}
+                        className={role === "teacher" ? "clickable-student-row" : ""}
+                        onClick={() => {
+                          if (role === "teacher") {
+                            loadStudentProfile(student.id);
+                          }
+                        }}
+                      >
+                        <td>
+                          <strong>{student.full_name}</strong>
+                        </td>
+                        <td>{student.email}</td>
+                        <td>{student.section_name || "-"}</td>
 
-      {role === "teacher" && (
-        <td>
-          <button
-            type="button"
-            className="secondary small-action-button"
-            onClick={(e) => {
-              e.stopPropagation();
-              loadStudentProfile(student.id);
-            }}
-          >
-            View Profile
-          </button>
-        </td>
-      )}
-    </tr>
-  ))}
-</tbody>
+                        {role === "teacher" && (
+                          <td>
+                            <button
+                              type="button"
+                              className="secondary small-action-button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                loadStudentProfile(student.id);
+                              }}
+                            >
+                              View Profile
+                            </button>
+                          </td>
+                        )}
+                      </tr>
+                    ))}
+                  </tbody>
                 </table>
               )}
             </div>
 
           </div>
           {role === "teacher" && (
-  <div className="panel student-profile-panel">
-    <div className="student-profile-header">
-      <div>
-        <h3>Student Profile</h3>
-        <p className="muted">
-          Click a student to view attendance sessions and assignment performance.
-        </p>
-      </div>
+            <div className="panel student-profile-panel">
+              <div className="student-profile-header">
+                <div>
+                  <h3>Student Profile</h3>
+                  <p className="muted">
+                    Click a student to view attendance sessions and assignment performance.
+                  </p>
+                </div>
 
-      {selectedStudentProfile && (
-        <button
-          type="button"
-          className="secondary"
-          onClick={() => setSelectedStudentProfile(null)}
-        >
-          Close
-        </button>
-      )}
-    </div>
+                {selectedStudentProfile && (
+                  <button
+                    type="button"
+                    className="secondary"
+                    onClick={() => setSelectedStudentProfile(null)}
+                  >
+                    Close
+                  </button>
+                )}
+              </div>
 
-    {studentProfileLoading && (
-      <div className="empty-state">Loading student profile...</div>
-    )}
+              {studentProfileLoading && (
+                <div className="empty-state">Loading student profile...</div>
+              )}
 
-    {!studentProfileLoading && !selectedStudentProfile && (
-      <div className="empty-state">
-        No student selected yet.
-      </div>
-    )}
+              {!studentProfileLoading && !selectedStudentProfile && (
+                <div className="empty-state">
+                  No student selected yet.
+                </div>
+              )}
 
-    {!studentProfileLoading && selectedStudentProfile && (
-      <>
-        <div className="profile-summary-card">
-          <div className="profile-avatar large-avatar">
-            {selectedStudentProfile.student.full_name?.charAt(0)}
-          </div>
+              {!studentProfileLoading && selectedStudentProfile && (
+                <>
+                  <div className="profile-summary-card">
+                    <div className="profile-avatar large-avatar">
+                      {selectedStudentProfile.student.full_name?.charAt(0)}
+                    </div>
 
-          <div>
-            <h2>{selectedStudentProfile.student.full_name}</h2>
-            <p>{selectedStudentProfile.student.email}</p>
-            <p className="muted">
-              Section: {selectedStudentProfile.student.section_name || "-"}
-            </p>
-          </div>
-        </div>
+                    <div>
+                      <h2>{selectedStudentProfile.student.full_name}</h2>
+                      <p>{selectedStudentProfile.student.email}</p>
+                      <p className="muted">
+                        Section: {selectedStudentProfile.student.section_name || "-"}
+                      </p>
+                    </div>
+                  </div>
 
-        <div className="stats-grid">
-          <div className="stat-card">
-            <span>Attendance</span>
-            <strong>
-              {
-                selectedStudentProfile.academic_report.selected_course_metrics
-                  .attendance.attendance_percent
-              }
-              %
-            </strong>
-          </div>
+                  <div className="stats-grid">
+                    <div className="stat-card">
+                      <span>Attendance</span>
+                      <strong>
+                        {
+                          selectedStudentProfile.academic_report.selected_course_metrics
+                            .attendance.attendance_percent
+                        }
+                        %
+                      </strong>
+                    </div>
 
-          <div className="stat-card">
-            <span>Present</span>
-            <strong>
-              {
-                selectedStudentProfile.academic_report.selected_course_metrics
-                  .attendance.present_sessions
-              }
-              /
-              {
-                selectedStudentProfile.academic_report.selected_course_metrics
-                  .attendance.total_sessions
-              }
-            </strong>
-          </div>
+                    <div className="stat-card">
+                      <span>Present</span>
+                      <strong>
+                        {
+                          selectedStudentProfile.academic_report.selected_course_metrics
+                            .attendance.present_sessions
+                        }
+                        /
+                        {
+                          selectedStudentProfile.academic_report.selected_course_metrics
+                            .attendance.total_sessions
+                        }
+                      </strong>
+                    </div>
 
-          <div className="stat-card">
-            <span>Average Grade</span>
-            <strong>
-              {selectedStudentProfile.academic_report.selected_course_metrics
-                .avg_assignment_grade ?? "-"}
-            </strong>
-          </div>
+                    <div className="stat-card">
+                      <span>Average Grade</span>
+                      <strong>
+                        {selectedStudentProfile.academic_report.selected_course_metrics
+                          .avg_assignment_grade ?? "-"}
+                      </strong>
+                    </div>
 
-          <div className="stat-card">
-            <span>Course Status</span>
-            <strong>
-              <span
-                className={`risk-pill ${selectedStudentProfile.academic_report.course_risk_status}`}
-              >
-                {selectedStudentProfile.academic_report.course_risk_label || "Unknown"}
-              </span>
-            </strong>
-          </div>
-
-          <div className="stat-card">
-            <span>Overall Risk</span>
-            <strong>
-              <span
-                className={`risk-pill ${selectedStudentProfile.academic_report.overall_model_prediction}`}
-              >
-                {selectedStudentProfile.academic_report.overall_model_prediction ||
-                  "Unknown"}
-              </span>
-            </strong>
-          </div>
-          <div className="student-risk-explanation">
-  <p>
-    <strong>Course Status:</strong>{" "}
-    {selectedStudentProfile.academic_report.course_risk_reason}
-  </p>
-
-  <p>
-    <strong>Course Recommendation:</strong>{" "}
-    {selectedStudentProfile.academic_report.course_recommendation}
-  </p>
-
-  <p>
-    <strong>Overall Academic Status:</strong>{" "}
-    {selectedStudentProfile.academic_report.overall_academic_status}
-  </p>
-
-  <p>
-    <strong>Overall Recommendation:</strong>{" "}
-    {selectedStudentProfile.academic_report.overall_recommendation}
-  </p>
-</div>
-        </div>
-
-        <div className="student-detail-section">
-          <h4>Attendance Sessions</h4>
-          <p className="muted">
-            Click the circle to manually mark the student as present or absent.
-          </p>
-
-          {selectedStudentProfile.attendance_sessions.length === 0 && (
-            <div className="empty-state">No attendance session found.</div>
-          )}
-
-          <div className="attendance-session-grid">
-            {selectedStudentProfile.attendance_sessions.map((session) => {
-              const loadingKey = `${session.session_id}-${selectedStudentProfile.student.id}`;
-              const isPresent = session.status === "present";
-
-              return (
-                <button
-                  type="button"
-                  key={session.session_id}
-                  className={`attendance-circle-card ${
-                    isPresent ? "present" : "absent"
-                  }`}
-                  disabled={manualAttendanceLoading === loadingKey}
-                  onClick={() =>
-                    updateStudentAttendance(
-                      session.session_id,
-                      selectedStudentProfile.student.id,
-                      session.status
-                    )
-                  }
-                >
-                  <span className="attendance-circle">
-                    {manualAttendanceLoading === loadingKey
-                      ? "..."
-                      : isPresent
-                      ? "✓"
-                      : "×"}
-                  </span>
-
-                  <strong>Session #{session.session_id}</strong>
-
-                  <small>
-                    {new Date(session.started_at).toLocaleString()}
-                  </small>
-
-                  <em>{isPresent ? "Present" : "Absent"}</em>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        <div className="student-detail-section">
-          <h4>Assignment Performance</h4>
-
-          {selectedStudentProfile.assignment_results.length === 0 && (
-            <div className="empty-state">No assignment found.</div>
-          )}
-
-          {selectedStudentProfile.assignment_results.length > 0 && (
-            <table>
-              <thead>
-                <tr>
-                  <th>Assignment</th>
-                  <th>Submission</th>
-                  <th>Grade</th>
-                  <th>Max</th>
-                  <th>Submitted At</th>
-                  <th>File</th>
-                </tr>
-              </thead>
-
-              <tbody>
-                {selectedStudentProfile.assignment_results.map((item) => (
-                  <tr key={item.assignment_id}>
-                    <td>{item.title}</td>
-
-                    <td>
-                      {item.submitted ? (
-                        <strong>Submitted</strong>
-                      ) : (
-                        <span className="muted">Not submitted</span>
-                      )}
-                    </td>
-
-                    <td>{item.grade ?? "Not graded"}</td>
-                    <td>{item.max_points}</td>
-
-                    <td>
-                      {item.submitted_at
-                        ? new Date(item.submitted_at).toLocaleString()
-                        : "-"}
-                    </td>
-
-                    <td>
-                      {item.file_url ? (
-                        <a
-                          href={`http://localhost:8000${item.file_url}`}
-                          target="_blank"
-                          rel="noreferrer"
+                    <div className="stat-card">
+                      <span>Course Status</span>
+                      <strong>
+                        <span
+                          className={`risk-pill ${selectedStudentProfile.academic_report.course_risk_status}`}
                         >
-                          Open File
-                        </a>
-                      ) : (
-                        "-"
-                      )}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+                          {selectedStudentProfile.academic_report.course_risk_label || "Unknown"}
+                        </span>
+                      </strong>
+                    </div>
+
+                    <div className="stat-card">
+                      <span>Overall Risk</span>
+                      <strong>
+                        <span
+                          className={`risk-pill ${selectedStudentProfile.academic_report.overall_model_prediction}`}
+                        >
+                          {selectedStudentProfile.academic_report.overall_model_prediction ||
+                            "Unknown"}
+                        </span>
+                      </strong>
+                    </div>
+                    <div className="student-risk-explanation">
+                      <p>
+                        <strong>Course Status:</strong>{" "}
+                        {selectedStudentProfile.academic_report.course_risk_reason}
+                      </p>
+
+                      <p>
+                        <strong>Course Recommendation:</strong>{" "}
+                        {selectedStudentProfile.academic_report.course_recommendation}
+                      </p>
+
+                      <p>
+                        <strong>Overall Academic Status:</strong>{" "}
+                        {selectedStudentProfile.academic_report.overall_academic_status}
+                      </p>
+
+                      <p>
+                        <strong>Overall Recommendation:</strong>{" "}
+                        {selectedStudentProfile.academic_report.overall_recommendation}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="student-detail-section">
+                    <h4>Attendance Sessions</h4>
+                    <p className="muted">
+                      Click the circle to manually mark the student as present or absent.
+                    </p>
+
+                    {selectedStudentProfile.attendance_sessions.length === 0 && (
+                      <div className="empty-state">No attendance session found.</div>
+                    )}
+
+                    <div className="attendance-session-grid">
+                      {selectedStudentProfile.attendance_sessions.map((session) => {
+                        const loadingKey = `${session.session_id}-${selectedStudentProfile.student.id}`;
+                        const isPresent = session.status === "present";
+
+                        return (
+                          <button
+                            type="button"
+                            key={session.session_id}
+                            className={`attendance-circle-card ${isPresent ? "present" : "absent"
+                              }`}
+                            disabled={manualAttendanceLoading === loadingKey}
+                            onClick={() =>
+                              updateStudentAttendance(
+                                session.session_id,
+                                selectedStudentProfile.student.id,
+                                session.status
+                              )
+                            }
+                          >
+                            <span className="attendance-circle">
+                              {manualAttendanceLoading === loadingKey
+                                ? "..."
+                                : isPresent
+                                  ? "✓"
+                                  : "×"}
+                            </span>
+
+                            <strong>Session #{session.session_id}</strong>
+
+                            <small>
+                              {new Date(session.started_at).toLocaleString()}
+                            </small>
+
+                            <em>{isPresent ? "Present" : "Absent"}</em>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div className="student-detail-section">
+                    <h4>Assignment Performance</h4>
+
+                    {selectedStudentProfile.assignment_results.length === 0 && (
+                      <div className="empty-state">No assignment found.</div>
+                    )}
+
+                    {selectedStudentProfile.assignment_results.length > 0 && (
+                      <table>
+                        <thead>
+                          <tr>
+                            <th>Assignment</th>
+                            <th>Submission</th>
+                            <th>Grade</th>
+                            <th>Max</th>
+                            <th>Submitted At</th>
+                            <th>File</th>
+                          </tr>
+                        </thead>
+
+                        <tbody>
+                          {selectedStudentProfile.assignment_results.map((item) => (
+                            <tr key={item.assignment_id}>
+                              <td>{item.title}</td>
+
+                              <td>
+                                {item.submitted ? (
+                                  <strong>Submitted</strong>
+                                ) : (
+                                  <span className="muted">Not submitted</span>
+                                )}
+                              </td>
+
+                              <td>{item.grade ?? "Not graded"}</td>
+                              <td>{item.max_points}</td>
+
+                              <td>
+                                {item.submitted_at
+                                  ? new Date(item.submitted_at).toLocaleString()
+                                  : "-"}
+                              </td>
+
+                              <td>
+                                {item.file_url ? (
+                                  <a
+                                    href={`http://localhost:8000${item.file_url}`}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                  >
+                                    Open File
+                                  </a>
+                                ) : (
+                                  "-"
+                                )}
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    )}
+                  </div>
+                </>
+              )}
+            </div>
           )}
-        </div>
-      </>
-    )}
-  </div>
-)}
           <aside className="side-column">
             <div className="panel">
               <h3>Course Info</h3>
@@ -2648,11 +2645,11 @@ function CoursePage() {
                   <th>Attendance</th>
                   <th>Grade</th>
                   <th>Course Status</th>
-<th>Course Academic Status</th>
-<th>Course Recommendation</th>
-<th>Overall Risk</th>
-<th>Overall Academic Status</th>
-<th>Overall Recommendation</th>
+                  <th>Course Academic Status</th>
+                  <th>Course Recommendation</th>
+                  <th>Overall Risk</th>
+                  <th>Overall Academic Status</th>
+                  <th>Overall Recommendation</th>
                 </tr>
               </thead>
 
@@ -2664,22 +2661,22 @@ function CoursePage() {
                     <td>{report.attendance_percent}%</td>
                     <td>{report.avg_assignment_grade ?? "-"}</td>
                     <td>
-  <span className={`risk-pill ${report.course_risk_status}`}>
-    {report.course_risk_label || "Unknown"}
-  </span>
-</td>
+                      <span className={`risk-pill ${report.course_risk_status}`}>
+                        {report.course_risk_label || "Unknown"}
+                      </span>
+                    </td>
 
-<td>{report.course_academic_status || "-"}</td>
-<td>{report.course_recommendation || "-"}</td>
+                    <td>{report.course_academic_status || "-"}</td>
+                    <td>{report.course_recommendation || "-"}</td>
 
-<td>
-  <span className={`risk-pill ${report.overall_model_prediction}`}>
-    {report.overall_model_prediction || "Unknown"}
-  </span>
-</td>
+                    <td>
+                      <span className={`risk-pill ${report.overall_model_prediction}`}>
+                        {report.overall_model_prediction || "Unknown"}
+                      </span>
+                    </td>
 
-<td>{report.overall_academic_status || "-"}</td>
-<td>{report.overall_recommendation || "-"}</td>
+                    <td>{report.overall_academic_status || "-"}</td>
+                    <td>{report.overall_recommendation || "-"}</td>
                   </tr>
                 ))}
               </tbody>
@@ -2709,22 +2706,22 @@ function CoursePage() {
                 </div>
 
                 <div className="stat-card">
-  <span>Course Status</span>
-  <strong>
-    <span className={`risk-pill ${studentReport.course_risk_status}`}>
-      {studentReport.course_risk_label || "Unknown"}
-    </span>
-  </strong>
-</div>
+                  <span>Course Status</span>
+                  <strong>
+                    <span className={`risk-pill ${studentReport.course_risk_status}`}>
+                      {studentReport.course_risk_label || "Unknown"}
+                    </span>
+                  </strong>
+                </div>
 
-<div className="stat-card">
-  <span>Overall Risk</span>
-  <strong>
-    <span className={`risk-pill ${studentReport.overall_model_prediction}`}>
-      {studentReport.overall_model_prediction || "Unknown"}
-    </span>
-  </strong>
-</div>
+                <div className="stat-card">
+                  <span>Overall Risk</span>
+                  <strong>
+                    <span className={`risk-pill ${studentReport.overall_model_prediction}`}>
+                      {studentReport.overall_model_prediction || "Unknown"}
+                    </span>
+                  </strong>
+                </div>
               </div>
 
               <div className="report-box">

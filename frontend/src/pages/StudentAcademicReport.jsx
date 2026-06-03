@@ -81,34 +81,34 @@ function StudentAcademicReport() {
         </div>
 
         <div className="card">
-  <h3>Course Status</h3>
-  <p>
-    <span className={`risk-pill ${report.course_risk_status}`}>
-      {report.course_risk_label || "Unknown"}
-    </span>
-  </p>
-  <p>{report.course_risk_reason}</p>
-  <p>
-  <strong>{report.course_academic_status || "-"}</strong>
-</p>
-<p className="muted">{report.course_recommendation || "-"}</p>
-</div>
+          <h3>Course Status</h3>
+          <p>
+            <span className={`risk-pill ${report.course_risk_status}`}>
+              {report.course_risk_label || "Unknown"}
+            </span>
+          </p>
+          <p>{report.course_risk_reason}</p>
+          <p>
+            <strong>{report.course_academic_status || "-"}</strong>
+          </p>
+          <p className="muted">{report.course_recommendation || "-"}</p>
+        </div>
 
-<div className="card">
-  <h3>Overall Student Risk</h3>
-  <p>
-    <span className={`risk-pill ${report.overall_model_prediction}`}>
-      {report.overall_model_prediction || "Unknown"}
-    </span>
-  </p>
-  <p>
-    <strong>{report.overall_academic_status || "-"}</strong>
-  </p>
-  <p className="muted">
-    {report.overall_recommendation ||
-      "This uses attendance, grades, other courses, and failed/problem courses."}
-  </p>
-</div>
+        <div className="card">
+          <h3>Overall Student Risk</h3>
+          <p>
+            <span className={`risk-pill ${report.overall_model_prediction}`}>
+              {report.overall_model_prediction || "Unknown"}
+            </span>
+          </p>
+          <p>
+            <strong>{report.overall_academic_status || "-"}</strong>
+          </p>
+          <p className="muted">
+            {report.overall_recommendation ||
+              "This uses attendance, grades, other courses, and failed/problem courses."}
+          </p>
+        </div>
         <div className="card">
           <h3>Trends</h3>
           <p>

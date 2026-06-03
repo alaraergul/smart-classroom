@@ -344,7 +344,7 @@ a:hover {
   text-align: center;
 }
 
-.login-card > .muted {
+.login-card>.muted {
   text-align: center;
   margin: 0 0 24px;
   font-size: 15px;
@@ -1723,7 +1723,7 @@ pre {
     font-size: 30px;
   }
 
-  .login-card > .muted {
+  .login-card>.muted {
     font-size: 14px;
     margin-bottom: 20px;
   }
@@ -1855,13 +1855,13 @@ pre {
   }
 
   .announcement-header {
-  flex-direction: column;
-  align-items: flex-start;
-}
+    flex-direction: column;
+    align-items: flex-start;
+  }
 
-.comment-count-badge {
-  font-size: 11px;
-}
+  .comment-count-badge {
+    font-size: 11px;
+  }
 
 
   .assignment-card {
@@ -1898,13 +1898,13 @@ pre {
   }
 
   .people-panel-header {
-  flex-direction: column;
-  align-items: stretch;
-}
+    flex-direction: column;
+    align-items: stretch;
+  }
 
-.people-filter-row {
-  grid-template-columns: 1fr;
-}
+  .people-filter-row {
+    grid-template-columns: 1fr;
+  }
 
   .profile-avatar {
     width: 52px;
@@ -2230,7 +2230,7 @@ pre {
 }
 
 .login-card .muted,
-.login-card > .muted,
+.login-card>.muted,
 .demo-hint p {
   color: var(--muted);
 }
@@ -2641,6 +2641,7 @@ pre {
 }
 
 @media (max-width: 768px) {
+
   .page,
   .page * {
     color: var(--text);
@@ -2943,6 +2944,7 @@ pre {
 }
 
 @media (max-width: 768px) {
+
   .announcement-detail-page,
   .announcement-detail-page h1,
   .announcement-detail-page h2,

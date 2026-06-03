@@ -29,7 +29,7 @@ function Login() {
       localStorage.setItem("full_name", data.user.full_name);
       localStorage.setItem("email", data.user.email);
 
-      navigate("/dashboard", { replace: true});
+      navigate("/dashboard", { replace: true });
     } catch (err) {
       setError("Login failed. Please check your email and password.");
     } finally {
@@ -82,16 +82,16 @@ function Login() {
           </form>
 
           <div className="demo-hint">
-  <p>
-    <strong>Example teacher:</strong><br />
-    teachername@uni.edu
-  </p>
+            <p>
+              <strong>Example teacher:</strong><br />
+              teachername@uni.edu
+            </p>
 
-  <p>
-    <strong>Example student:</strong><br />
-    studentname@uni.edu
-  </p>
-</div>
+            <p>
+              <strong>Example student:</strong><br />
+              studentname@uni.edu
+            </p>
+          </div>
         </div>
       </div>
     </div>

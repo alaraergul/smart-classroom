@@ -22,19 +22,19 @@ function TeacherRiskReports() {
   }, [courseId]);
 
   function getRiskClass(value) {
-  if (value === "HIGH_RISK") return "risk-high";
-  if (value === "RISK") return "risk-medium";
-  if (value === "SAFE") return "risk-safe";
-  if (value === "PENDING") return "risk-pending";
+    if (value === "HIGH_RISK") return "risk-high";
+    if (value === "RISK") return "risk-medium";
+    if (value === "SAFE") return "risk-safe";
+    if (value === "PENDING") return "risk-pending";
 
-  if (value === "COURSE_HIGH_RISK") return "risk-high";
-  if (value === "COURSE_ATTENDANCE_RISK") return "risk-medium";
-  if (value === "COURSE_GRADE_RISK") return "risk-medium";
-  if (value === "COURSE_MONITORING") return "risk-pending";
-  if (value === "COURSE_SAFE") return "risk-safe";
+    if (value === "COURSE_HIGH_RISK") return "risk-high";
+    if (value === "COURSE_ATTENDANCE_RISK") return "risk-medium";
+    if (value === "COURSE_GRADE_RISK") return "risk-medium";
+    if (value === "COURSE_MONITORING") return "risk-pending";
+    if (value === "COURSE_SAFE") return "risk-safe";
 
-  return "";
-}
+    return "";
+  }
 
   if (!data) {
     return (
@@ -68,11 +68,11 @@ function TeacherRiskReports() {
               <th>Attendance</th>
               <th>Average Grade</th>
               <th>Course Status</th>
-<th>Course Academic Status</th>
-<th>Course Recommendation</th>
-<th>Overall Risk</th>
-<th>Overall Academic Status</th>
-<th>Overall Recommendation</th>
+              <th>Course Academic Status</th>
+              <th>Course Recommendation</th>
+              <th>Overall Risk</th>
+              <th>Overall Academic Status</th>
+              <th>Overall Recommendation</th>
             </tr>
           </thead>
 
@@ -84,22 +84,22 @@ function TeacherRiskReports() {
                 <td>{report.attendance_percent}%</td>
                 <td>{report.avg_assignment_grade ?? "-"}</td>
                 <td>
-  <span className={`badge ${getRiskClass(report.course_risk_status)}`}>
-    {report.course_risk_label || "Unknown"}
-  </span>
-</td>
+                  <span className={`badge ${getRiskClass(report.course_risk_status)}`}>
+                    {report.course_risk_label || "Unknown"}
+                  </span>
+                </td>
 
-<td>{report.course_academic_status || "-"}</td>
-<td>{report.course_recommendation || "-"}</td>
+                <td>{report.course_academic_status || "-"}</td>
+                <td>{report.course_recommendation || "-"}</td>
 
-<td>
-  <span className={`badge ${getRiskClass(report.overall_model_prediction)}`}>
-    {report.overall_model_prediction || "Unknown"}
-  </span>
-</td>
+                <td>
+                  <span className={`badge ${getRiskClass(report.overall_model_prediction)}`}>
+                    {report.overall_model_prediction || "Unknown"}
+                  </span>
+                </td>
 
-<td>{report.overall_academic_status || "-"}</td>
-<td>{report.overall_recommendation || "-"}</td>
+                <td>{report.overall_academic_status || "-"}</td>
+                <td>{report.overall_recommendation || "-"}</td>
               </tr>
             ))}
           </tbody>
