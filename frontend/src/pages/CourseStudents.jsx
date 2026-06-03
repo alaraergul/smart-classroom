@@ -46,10 +46,10 @@ function CourseStudents() {
                 <td>{student.email}</td>
                 <td>{student.section_name || "-"}</td>
                 <td>
-  <Link to={`/course/${courseId}`}>
-    Open Course People Tab
-  </Link>
-</td>
+                  <Link to={`/course/${courseId}`}>
+                    Open Course People Tab
+                  </Link>
+                </td>
               </tr>
             ))}
           </tbody>

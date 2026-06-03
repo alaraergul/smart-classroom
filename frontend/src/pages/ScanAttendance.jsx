@@ -43,14 +43,14 @@ function ScanAttendance() {
           setDistance(response.data.distance_m);
 
           if (response.data.message === "Already submitted") {
-  setStatus(`Attendance was already submitted before. Status: ${response.data.status}.`);
-} else if (response.data.status === "present") {
-  setStatus("Attendance successfully recorded.");
-} else if (response.data.status === "rejected") {
-  setError("Attendance rejected. You are outside the allowed area.");
-} else {
-  setStatus(`Attendance result: ${response.data.status}`);
-}
+            setStatus(`Attendance was already submitted before. Status: ${response.data.status}.`);
+          } else if (response.data.status === "present") {
+            setStatus("Attendance successfully recorded.");
+          } else if (response.data.status === "rejected") {
+            setError("Attendance rejected. You are outside the allowed area.");
+          } else {
+            setStatus(`Attendance result: ${response.data.status}`);
+          }
 
         } catch (err) {
           setError("Attendance could not be submitted. QR may be expired or session may be closed.");

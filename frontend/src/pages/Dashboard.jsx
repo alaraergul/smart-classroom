@@ -14,10 +14,10 @@ function Dashboard() {
   const [studentRiskReports, setStudentRiskReports] = useState([]);
   const [settingsData, setSettingsData] = useState(null);
   const [passwordForm, setPasswordForm] = useState({
-  current_password: "",
-  new_password: "",
-  confirm_password: "",
-});
+    current_password: "",
+    new_password: "",
+    confirm_password: "",
+  });
   const [passwordLoading, setPasswordLoading] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
@@ -66,54 +66,54 @@ function Dashboard() {
       console.log("Academic risk reports could not be loaded.", err);
     }
   }
-  
+
   async function loadSettings() {
-  setError("");
+    setError("");
 
-  try {
-    const response = await api.get("/settings/overview");
-    setSettingsData(response.data);
-  } catch (err) {
-    setError("Settings could not be loaded.");
-  }
-}
-
-async function changePassword(e) {
-  e.preventDefault();
-  setError("");
-  setMessage("");
-
-  if (passwordForm.new_password !== passwordForm.confirm_password) {
-    setError("New password and confirmation do not match.");
-    return;
+    try {
+      const response = await api.get("/settings/overview");
+      setSettingsData(response.data);
+    } catch (err) {
+      setError("Settings could not be loaded.");
+    }
   }
 
-  if (passwordForm.new_password.length < 6) {
-    setError("New password must be at least 6 characters.");
-    return;
+  async function changePassword(e) {
+    e.preventDefault();
+    setError("");
+    setMessage("");
+
+    if (passwordForm.new_password !== passwordForm.confirm_password) {
+      setError("New password and confirmation do not match.");
+      return;
+    }
+
+    if (passwordForm.new_password.length < 6) {
+      setError("New password must be at least 6 characters.");
+      return;
+    }
+
+    setPasswordLoading(true);
+
+    try {
+      await api.post("/settings/change-password", {
+        current_password: passwordForm.current_password,
+        new_password: passwordForm.new_password,
+      });
+
+      setPasswordForm({
+        current_password: "",
+        new_password: "",
+        confirm_password: "",
+      });
+
+      setMessage("Password changed successfully.");
+    } catch (err) {
+      setError(err.response?.data?.detail || "Password could not be changed.");
+    } finally {
+      setPasswordLoading(false);
+    }
   }
-
-  setPasswordLoading(true);
-
-  try {
-    await api.post("/settings/change-password", {
-      current_password: passwordForm.current_password,
-      new_password: passwordForm.new_password,
-    });
-
-    setPasswordForm({
-      current_password: "",
-      new_password: "",
-      confirm_password: "",
-    });
-
-    setMessage("Password changed successfully.");
-  } catch (err) {
-    setError(err.response?.data?.detail || "Password could not be changed.");
-  } finally {
-    setPasswordLoading(false);
-  }
-}
 
   async function cancelAppointment(appointmentId) {
     const confirmed = window.confirm(
@@ -169,68 +169,68 @@ async function changePassword(e) {
   }
 
   function changeMenu(menuName) {
-  setActiveMenu(menuName);
-  setMobileMenuOpen(false);
-  setError("");
-  setMessage("");
+    setActiveMenu(menuName);
+    setMobileMenuOpen(false);
+    setError("");
+    setMessage("");
 
-  if (menuName === "officeHours") {
-    loadAppointments();
-  }
+    if (menuName === "officeHours") {
+      loadAppointments();
+    }
 
-  if (menuName === "settings") {
-    loadSettings();
+    if (menuName === "settings") {
+      loadSettings();
+    }
   }
-}
 
   function getRiskClass(value) {
-  if (value === "HIGH_RISK") return "risk-high";
-  if (value === "RISK") return "risk-medium";
-  if (value === "SAFE") return "risk-safe";
-  if (value === "PENDING") return "risk-pending";
+    if (value === "HIGH_RISK") return "risk-high";
+    if (value === "RISK") return "risk-medium";
+    if (value === "SAFE") return "risk-safe";
+    if (value === "PENDING") return "risk-pending";
 
-  if (value === "COURSE_HIGH_RISK") return "risk-high";
-  if (value === "COURSE_ATTENDANCE_RISK") return "risk-medium";
-  if (value === "COURSE_GRADE_RISK") return "risk-medium";
-  if (value === "COURSE_MONITORING") return "risk-pending";
-  if (value === "COURSE_SAFE") return "risk-safe";
+    if (value === "COURSE_HIGH_RISK") return "risk-high";
+    if (value === "COURSE_ATTENDANCE_RISK") return "risk-medium";
+    if (value === "COURSE_GRADE_RISK") return "risk-medium";
+    if (value === "COURSE_MONITORING") return "risk-pending";
+    if (value === "COURSE_SAFE") return "risk-safe";
 
-  return "";
-}
+    return "";
+  }
 
   function getAppointmentDisplayStatus(appointment) {
-  const status = appointment.status;
-  const endTime = new Date(
-    appointment.appointment_end || appointment.appointment_start
-  ).getTime();
+    const status = appointment.status;
+    const endTime = new Date(
+      appointment.appointment_end || appointment.appointment_start
+    ).getTime();
 
-  if (Number.isNaN(endTime)) {
+    if (Number.isNaN(endTime)) {
+      return status;
+    }
+
+    const isPast = endTime < Date.now();
+
+    if (status === "approved" && isPast) {
+      return "completed";
+    }
+
+    if (status === "pending" && isPast) {
+      return "expired";
+    }
+
     return status;
   }
 
-  const isPast = endTime < Date.now();
+  function canCancelAppointment(appointment) {
+    const displayStatus = getAppointmentDisplayStatus(appointment);
 
-  if (status === "approved" && isPast) {
-    return "completed";
+    return ["pending", "approved"].includes(displayStatus);
   }
-
-  if (status === "pending" && isPast) {
-    return "expired";
-  }
-
-  return status;
-}
-
-function canCancelAppointment(appointment) {
-  const displayStatus = getAppointmentDisplayStatus(appointment);
-
-  return ["pending", "approved"].includes(displayStatus);
-}
 
   useEffect(() => {
-  loadCourses();
-  loadSettings();
-}, []);
+    loadCourses();
+    loadSettings();
+  }, []);
 
   return (
     <div className="app-shell">
@@ -296,28 +296,28 @@ function canCancelAppointment(appointment) {
         {message && <p className="success">{message}</p>}
 
         {settingsData?.summary?.pending_appointments > 0 && (
-  <div className="dashboard-alert">
-    <div>
-      <strong>
-        {role === "teacher"
-          ? "You have pending appointment requests."
-          : "You have pending appointment updates."}
-      </strong>
-      <p>
-        {settingsData.summary.pending_appointments} appointment
-        {settingsData.summary.pending_appointments > 1 ? "s" : ""} waiting.
-      </p>
-    </div>
+          <div className="dashboard-alert">
+            <div>
+              <strong>
+                {role === "teacher"
+                  ? "You have pending appointment requests."
+                  : "You have pending appointment updates."}
+              </strong>
+              <p>
+                {settingsData.summary.pending_appointments} appointment
+                {settingsData.summary.pending_appointments > 1 ? "s" : ""} waiting.
+              </p>
+            </div>
 
-    <button
-      type="button"
-      className="secondary"
-      onClick={() => changeMenu("officeHours")}
-    >
-      View
-    </button>
-  </div>
-)}
+            <button
+              type="button"
+              className="secondary"
+              onClick={() => changeMenu("officeHours")}
+            >
+              View
+            </button>
+          </div>
+        )}
 
         {activeMenu === "courses" && (
           <section className="course-grid">
@@ -408,10 +408,10 @@ function canCancelAppointment(appointment) {
 
                     <p>
                       Status:{" "}
-                    <strong className={`status-text ${getAppointmentDisplayStatus(appointment)}`}>
-                    {getAppointmentDisplayStatus(appointment)}
-                  </strong>
-                  </p>
+                      <strong className={`status-text ${getAppointmentDisplayStatus(appointment)}`}>
+                        {getAppointmentDisplayStatus(appointment)}
+                      </strong>
+                    </p>
 
                     {appointment.teacher_response_note && (
                       <p className="muted">{appointment.teacher_response_note}</p>
@@ -419,47 +419,47 @@ function canCancelAppointment(appointment) {
                   </div>
 
                   <div className="button-row">
-                    {role === "teacher" && 
-                    getAppointmentDisplayStatus(appointment) === "pending" && (
-                      <>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            decideAppointment(
-                              appointment.appointment_id,
-                              "approve"
-                            )
-                          }
-                        >
-                          Approve
-                        </button>
+                    {role === "teacher" &&
+                      getAppointmentDisplayStatus(appointment) === "pending" && (
+                        <>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              decideAppointment(
+                                appointment.appointment_id,
+                                "approve"
+                              )
+                            }
+                          >
+                            Approve
+                          </button>
 
-                        <button
-                          type="button"
-                          className="secondary"
-                          onClick={() =>
-                            decideAppointment(
-                              appointment.appointment_id,
-                              "reject"
-                            )
-                          }
-                        >
-                          Reject
-                        </button>
-                      </>
-                    )}
+                          <button
+                            type="button"
+                            className="secondary"
+                            onClick={() =>
+                              decideAppointment(
+                                appointment.appointment_id,
+                                "reject"
+                              )
+                            }
+                          >
+                            Reject
+                          </button>
+                        </>
+                      )}
 
                     {canCancelAppointment(appointment) && (
-                  <button
-                   type="button"
-                 className="danger-button"
-                 onClick={() =>
-                 cancelAppointment(appointment.appointment_id)
-                 }
-                >
-                Cancel
-             </button>
-              )}
+                      <button
+                        type="button"
+                        className="danger-button"
+                        onClick={() =>
+                          cancelAppointment(appointment.appointment_id)
+                        }
+                      >
+                        Cancel
+                      </button>
+                    )}
 
                   </div>
                 </div>
@@ -528,251 +528,250 @@ function canCancelAppointment(appointment) {
                       </div>
 
                       <div className="stat-card">
-  <span>Course Status</span>
-  <strong>
-    <span className={`badge ${getRiskClass(report.course_risk_status)}`}>
-      {report.course_risk_label || "Unknown"}
-    </span>
-  </strong>
-</div> 
+                        <span>Course Status</span>
+                        <strong>
+                          <span className={`badge ${getRiskClass(report.course_risk_status)}`}>
+                            {report.course_risk_label || "Unknown"}
+                          </span>
+                        </strong>
+                      </div>
 
-<div className="stat-card">
-  <span>Overall Risk</span>
-  <strong>
-    <span
-      className={`badge ${getRiskClass(report.overall_model_prediction)}`}
-    >
-      {report.overall_model_prediction || "Unknown"}
-    </span>
-  </strong>
-</div>
+                      <div className="stat-card">
+                        <span>Overall Risk</span>
+                        <strong>
+                          <span
+                            className={`badge ${getRiskClass(report.overall_model_prediction)}`}
+                          >
+                            {report.overall_model_prediction || "Unknown"}
+                          </span>
+                        </strong>
+                      </div>
                     </div>
 
-                  <button
-                    type="button"
-                    onClick={() =>
-                      navigate(`/student/course/${report.course_id}/report`)
-                    }
-                  >
-                    Detail
-                  </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        navigate(`/student/course/${report.course_id}/report`)
+                      }
+                    >
+                      Detail
+                    </button>
+                  </div>
                 </div>
-              </div>
               ))}
             </div>
           </section>
         )}
 
         {activeMenu === "settings" && (
-  <section className="settings-layout">
-    <div className="panel profile-panel">
-      <div className="settings-profile-header">
-        <div className="settings-avatar">
-          {settingsData?.profile?.full_name
-            ? settingsData.profile.full_name.charAt(0).toUpperCase()
-            : fullName?.charAt(0).toUpperCase() || "U"}
-        </div>
+          <section className="settings-layout">
+            <div className="panel profile-panel">
+              <div className="settings-profile-header">
+                <div className="settings-avatar">
+                  {settingsData?.profile?.full_name
+                    ? settingsData.profile.full_name.charAt(0).toUpperCase()
+                    : fullName?.charAt(0).toUpperCase() || "U"}
+                </div>
 
-        <div>
-          <p className="eyebrow">Profile</p>
-          <h2>{settingsData?.profile?.full_name || fullName}</h2>
-          <p className="muted">{settingsData?.profile?.email}</p>
-          <span className="role-pill">
-            {role === "teacher" ? "Teacher" : "Student"}
-          </span>
-        </div>
-      </div>
-
-      <div className="settings-summary-grid">
-        <div className="stat-card">
-          <span>Courses</span>
-          <strong>{settingsData?.summary?.courses_count ?? 0}</strong>
-        </div>
-
-        <div className="stat-card">
-          <span>Appointments</span>
-          <strong>{settingsData?.summary?.pending_appointments ?? 0}</strong>
-        </div>
-
-        {role === "student" && (
-          <>
-            <div className="stat-card">
-              <span>Submitted</span>
-              <strong>{settingsData?.summary?.submitted_assignments ?? 0}</strong>
-            </div>
-
-            <div className="stat-card">
-              <span>Graded</span>
-              <strong>{settingsData?.summary?.graded_assignments ?? 0}</strong>
-            </div>
-          </>
-        )}
-
-        {role === "teacher" && (
-          <div className="stat-card">
-            <span>Ungraded</span>
-            <strong>{settingsData?.summary?.ungraded_submissions ?? 0}</strong>
-          </div>
-        )}
-      </div>
-    </div>
-
-    <div className="panel">
-      <h2>Notifications</h2>
-      <p className="muted">
-        Recent activity from assignments, grades, and appointments.
-      </p>
-
-      {!settingsData?.notifications?.length && (
-        <div className="empty-state">No notifications yet.</div>
-      )}
-
-      <div className="notification-list">
-        {settingsData?.notifications?.map((item, index) => (
-          <div className="notification-card" key={`${item.type}-${index}`}>
-            <div className={`notification-icon ${item.type}`}>
-              {item.type === "grade"
-                ? "✓"
-                : item.type === "appointment"
-                ? "🕒"
-                : item.type === "submission"
-                ? "📄"
-                : "!"}
-            </div>
-
-            <div>
-              <h3>{item.title}</h3>
-              <p>{item.message}</p>
-
-              {item.course_title && (
-                <p className="muted">Course: {item.course_title}</p>
-              )}
-
-              {item.appointment_start && (
-                <p className="muted">
-                  Time: {new Date(item.appointment_start).toLocaleString()}
-                </p>
-              )}
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-
-    {role === "student" && (
-      <div className="panel">
-        <h2>My Work</h2>
-        <p className="muted">
-          Your assignment submission and grade status, similar to Google Classroom.
-        </p>
-
-        {!settingsData?.my_work?.length && (
-          <div className="empty-state">No assignments found yet.</div>
-        )}
-
-        <div className="my-work-list">
-          {settingsData?.my_work?.map((work) => (
-            <div className="my-work-row" key={work.assignment_id}>
-              <div>
-                <h3>{work.assignment_title}</h3>
-                <p className="muted">{work.course_title}</p>
-
-                <p>
-                  Status:{" "}
-                  <strong className={work.submitted ? "text-success" : "text-warning"}>
-                    {work.submitted ? "Submitted" : "Not submitted"}
-                  </strong>
-                </p>
-
-                <p>
-                  Grade:{" "}
-                  <strong>
-                    {work.grade ?? "Not graded yet"} / {work.max_points}
-                  </strong>
-                </p>
-
-                {work.due_date && (
-                  <p className="muted">
-                    Due: {new Date(work.due_date).toLocaleString()}
-                  </p>
-                )}
+                <div>
+                  <p className="eyebrow">Profile</p>
+                  <h2>{settingsData?.profile?.full_name || fullName}</h2>
+                  <p className="muted">{settingsData?.profile?.email}</p>
+                  <span className="role-pill">
+                    {role === "teacher" ? "Teacher" : "Student"}
+                  </span>
+                </div>
               </div>
 
-              <button
-                type="button"
-                className="secondary"
-                onClick={() => navigate(`/course/${work.course_id}`)}
-              >
-                Open Course
-              </button>
+              <div className="settings-summary-grid">
+                <div className="stat-card">
+                  <span>Courses</span>
+                  <strong>{settingsData?.summary?.courses_count ?? 0}</strong>
+                </div>
+
+                <div className="stat-card">
+                  <span>Appointments</span>
+                  <strong>{settingsData?.summary?.pending_appointments ?? 0}</strong>
+                </div>
+
+                {role === "student" && (
+                  <>
+                    <div className="stat-card">
+                      <span>Submitted</span>
+                      <strong>{settingsData?.summary?.submitted_assignments ?? 0}</strong>
+                    </div>
+
+                    <div className="stat-card">
+                      <span>Graded</span>
+                      <strong>{settingsData?.summary?.graded_assignments ?? 0}</strong>
+                    </div>
+                  </>
+                )}
+
+                {role === "teacher" && (
+                  <div className="stat-card">
+                    <span>Ungraded</span>
+                    <strong>{settingsData?.summary?.ungraded_submissions ?? 0}</strong>
+                  </div>
+                )}
+              </div>
             </div>
-          ))}
-        </div>
-      </div>
-    )}
 
-    <div className="panel">
-      <h2>Change Password</h2>
-      <p className="muted">
-        Enter your current password and choose a new password.
-      </p>
+            <div className="panel">
+              <h2>Notifications</h2>
+              <p className="muted">
+                Recent activity from assignments, grades, and appointments.
+              </p>
 
-      <form onSubmit={changePassword} className="password-form">
-        <label>Current Password</label>
-        <input
-          type="password"
-          value={passwordForm.current_password}
-          onChange={(e) =>
-            setPasswordForm({
-              ...passwordForm,
-              current_password: e.target.value,
-            })
-          }
-          placeholder="Current password"
-        />
+              {!settingsData?.notifications?.length && (
+                <div className="empty-state">No notifications yet.</div>
+              )}
 
-        <label>New Password</label>
-        <input
-          type="password"
-          value={passwordForm.new_password}
-          onChange={(e) =>
-            setPasswordForm({
-              ...passwordForm,
-              new_password: e.target.value,
-            })
-          }
-          placeholder="New password"
-        />
+              <div className="notification-list">
+                {settingsData?.notifications?.map((item, index) => (
+                  <div className="notification-card" key={`${item.type}-${index}`}>
+                    <div className={`notification-icon ${item.type}`}>
+                      {item.type === "grade"
+                        ? "✓"
+                        : item.type === "appointment"
+                          ? "🕒"
+                          : item.type === "submission"
+                            ? "📄"
+                            : "!"}
+                    </div>
 
-        <label>Confirm New Password</label>
-        <input
-          type="password"
-          value={passwordForm.confirm_password}
-          onChange={(e) =>
-            setPasswordForm({
-              ...passwordForm,
-              confirm_password: e.target.value,
-            })
-          }
-          placeholder="Confirm new password"
-        />
+                    <div>
+                      <h3>{item.title}</h3>
+                      <p>{item.message}</p>
 
-        <button type="submit" disabled={passwordLoading}>
-          {passwordLoading ? "Saving..." : "Change Password"}
-        </button>
-      </form>
-    </div>
-  </section>
-)}
+                      {item.course_title && (
+                        <p className="muted">Course: {item.course_title}</p>
+                      )}
+
+                      {item.appointment_start && (
+                        <p className="muted">
+                          Time: {new Date(item.appointment_start).toLocaleString()}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {role === "student" && (
+              <div className="panel">
+                <h2>My Work</h2>
+                <p className="muted">
+                  Your assignment submission and grade status, similar to Google Classroom.
+                </p>
+
+                {!settingsData?.my_work?.length && (
+                  <div className="empty-state">No assignments found yet.</div>
+                )}
+
+                <div className="my-work-list">
+                  {settingsData?.my_work?.map((work) => (
+                    <div className="my-work-row" key={work.assignment_id}>
+                      <div>
+                        <h3>{work.assignment_title}</h3>
+                        <p className="muted">{work.course_title}</p>
+
+                        <p>
+                          Status:{" "}
+                          <strong className={work.submitted ? "text-success" : "text-warning"}>
+                            {work.submitted ? "Submitted" : "Not submitted"}
+                          </strong>
+                        </p>
+
+                        <p>
+                          Grade:{" "}
+                          <strong>
+                            {work.grade ?? "Not graded yet"} / {work.max_points}
+                          </strong>
+                        </p>
+
+                        {work.due_date && (
+                          <p className="muted">
+                            Due: {new Date(work.due_date).toLocaleString()}
+                          </p>
+                        )}
+                      </div>
+
+                      <button
+                        type="button"
+                        className="secondary"
+                        onClick={() => navigate(`/course/${work.course_id}`)}
+                      >
+                        Open Course
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <div className="panel">
+              <h2>Change Password</h2>
+              <p className="muted">
+                Enter your current password and choose a new password.
+              </p>
+
+              <form onSubmit={changePassword} className="password-form">
+                <label>Current Password</label>
+                <input
+                  type="password"
+                  value={passwordForm.current_password}
+                  onChange={(e) =>
+                    setPasswordForm({
+                      ...passwordForm,
+                      current_password: e.target.value,
+                    })
+                  }
+                  placeholder="Current password"
+                />
+
+                <label>New Password</label>
+                <input
+                  type="password"
+                  value={passwordForm.new_password}
+                  onChange={(e) =>
+                    setPasswordForm({
+                      ...passwordForm,
+                      new_password: e.target.value,
+                    })
+                  }
+                  placeholder="New password"
+                />
+
+                <label>Confirm New Password</label>
+                <input
+                  type="password"
+                  value={passwordForm.confirm_password}
+                  onChange={(e) =>
+                    setPasswordForm({
+                      ...passwordForm,
+                      confirm_password: e.target.value,
+                    })
+                  }
+                  placeholder="Confirm new password"
+                />
+
+                <button type="submit" disabled={passwordLoading}>
+                  {passwordLoading ? "Saving..." : "Change Password"}
+                </button>
+              </form>
+            </div>
+          </section>
+        )}
 
       </main>
 
       <nav className="mobile-bottom-nav">
         <button
           type="button"
-          className={`mobile-bottom-item ${
-            activeMenu === "courses" ? "active" : ""
-          }`}
+          className={`mobile-bottom-item ${activeMenu === "courses" ? "active" : ""
+            }`}
           onClick={() => changeMenu("courses")}
         >
           <span>⌂</span>
@@ -838,9 +837,8 @@ function canCancelAppointment(appointment) {
             <div className="mobile-sheet-actions">
               <button
                 type="button"
-                className={`mobile-sheet-action ${
-                  activeMenu === "courses" ? "active" : ""
-                }`}
+                className={`mobile-sheet-action ${activeMenu === "courses" ? "active" : ""
+                  }`}
                 onClick={() => changeMenu("courses")}
               >
                 <span>📚</span>
@@ -849,9 +847,8 @@ function canCancelAppointment(appointment) {
 
               <button
                 type="button"
-                className={`mobile-sheet-action ${
-                  activeMenu === "officeHours" ? "active" : ""
-                }`}
+                className={`mobile-sheet-action ${activeMenu === "officeHours" ? "active" : ""
+                  }`}
                 onClick={() => changeMenu("officeHours")}
               >
                 <span>🕒</span>
@@ -861,9 +858,8 @@ function canCancelAppointment(appointment) {
               {role === "student" && (
                 <button
                   type="button"
-                  className={`mobile-sheet-action ${
-                    activeMenu === "academicRisk" ? "active" : ""
-                  }`}
+                  className={`mobile-sheet-action ${activeMenu === "academicRisk" ? "active" : ""
+                    }`}
                   onClick={() => changeMenu("academicRisk")}
                 >
                   <span>📊</span>
@@ -873,9 +869,8 @@ function canCancelAppointment(appointment) {
 
               <button
                 type="button"
-                className={`mobile-sheet-action ${
-                  activeMenu === "settings" ? "active" : ""
-                }`}
+                className={`mobile-sheet-action ${activeMenu === "settings" ? "active" : ""
+                  }`}
                 onClick={() => changeMenu("settings")}
               >
                 <span>⚙️</span>
