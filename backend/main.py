@@ -35,8 +35,9 @@ DATABASE_URL = os.getenv(
     "postgresql://postgres:postgres@localhost:5433/smart_classroom",
 ).replace("localhost:5432", "localhost:5433")
 ACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", "720"))
-DEFAULT_CAMPUS_LAT = 41.051009
-DEFAULT_CAMPUS_LON = 29.078907
+DEFAULT_CAMPUS_LAT = 41.088296
+DEFAULT_CAMPUS_LON = 28.952030
+DEFAULT_ALLOWED_RADIUS_M = 400
 MIN_ATTENDANCE_SESSIONS_FOR_RISK = 12
 
 engine = create_engine(DATABASE_URL, pool_pre_ping=True)
@@ -140,7 +141,7 @@ class AttendanceSession(Base):
 
     campus_lat = Column(Float, nullable=False)
     campus_lon = Column(Float, nullable=False)
-    allowed_radius_m = Column(Integer, default=200, nullable=False)
+    allowed_radius_m = Column(Integer, default=DEFAULT_ALLOWED_RADIUS_M, nullable=False)
 
     started_at = Column(DateTime, default=datetime.utcnow, nullable=False)
     expires_at = Column(DateTime, nullable=False)
@@ -301,7 +302,7 @@ class LoginResponse(BaseModel):
 class StartAttendanceRequest(BaseModel):
     course_id: int
     duration_seconds: int = Field(default=60, gt=0, le=7200)
-    allowed_radius_m: int = Field(default=200, gt=0, le=5000)
+    allowed_radius_m: int = Field(default=DEFAULT_ALLOWED_RADIUS_M, gt=0, le=5000)
     campus_lat: float = DEFAULT_CAMPUS_LAT
     campus_lon: float = DEFAULT_CAMPUS_LON
 
